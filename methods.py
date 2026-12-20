@@ -1,7 +1,6 @@
-
+import math
 def bisection(f, a, b):
     steps = []
-
     if f(a) == 0:
         return a, 0, "-", 0, "converged", steps
     if f(b) == 0:
@@ -13,6 +12,8 @@ def bisection(f, a, b):
 
     for i in range(1, 201):
         x = (a + b) / 2
+        if not math.isfinite(x) or not math.isfinite(f(x)) or abs(x) > 1e12:
+            return None, i, "-", None, "diverged", steps
         residual = abs(f(x))
 
         if previous is None:
@@ -54,6 +55,8 @@ def false_position(f, a, b):
             return None, i - 1, "-", None, "failed", steps
 
         x = b - fb * (b - a) / (fb - fa)
+        if not math.isfinite(x) or not math.isfinite(f(x)) or abs(x) > 1e12:
+            return None, i, "-", None, "diverged", steps
         residual = abs(f(x))
 
         if previous is None:
