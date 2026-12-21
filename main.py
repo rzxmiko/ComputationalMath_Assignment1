@@ -1,3 +1,4 @@
+
 import csv
 import math
 import cmath
@@ -33,7 +34,7 @@ problems = {
         "x0": 4.2,
         "g": lambda x: x - (x**3 - 5*x**2 + 11*x - 15) / 8,
         "secant": (1.5, 5),
-        "muller": (1.5, 3.5, 5)
+        "muller": (1.5, 3.25, 5)
     },
 
     "P2": {
@@ -55,7 +56,7 @@ problems = {
         "x0": 4.5,
         "g": lambda x: x - (x - 3)**3,
         "secant": (2, 4.5),
-        "muller": (2, 3.5, 4.5)
+        "muller": (2, 3.25, 4.5)
     },
 
     "P4": {
